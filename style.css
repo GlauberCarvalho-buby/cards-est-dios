@@ -1,0 +1,78 @@
+/* 1. O PALCO (Configuração Global) */
+body {
+  margin: 0;
+  height: 100vh; /* Use 100vh para centralização total na tela */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center; /* Corrigido: text-emphasis não existe para isso */
+  background-color: #ffc851;
+  font-family: sans-serif;
+}
+
+/* 2. O CONTAINER (A Engrenagem Flex) */
+.container {
+  padding: 0;
+  list-style: none; /* Remove os pontos da lista 'li' */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 250px;
+  width: 100%;
+  gap: 10px;
+  transition: gap 0.3s ease;
+}
+
+/* 3. OS CARDS (O Comportamento Individual) */
+.container li {
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 80px; /* Largura inicial rígida */
+  height: 100%;
+  border-radius: 15px; /* Valor único e limpo */
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  transition:
+    flex 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.3s;
+}
+
+/* 4. A IMAGEM (O Preenchimento) */
+.container li img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Mantém a proporção sem deformar */
+  pointer-events: none;
+}
+
+/* 5. O CONTEÚDO (O Texto Escondido) */
+.content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+
+/* 6. A INTERAÇÃO (O Efeito Hover) */
+.container:hover {
+  gap: 5px; /* Reduz o espaço entre os outros para dar foco ao selecionado */
+}
+
+.container li:hover {
+  flex: 0 1 300px; /* Expande o card selecionado */
+  transform: scale(1.02);
+  z-index: 2;
+}
+
+.container li:hover .content {
+  opacity: 1;
+  visibility: visible;
+}
